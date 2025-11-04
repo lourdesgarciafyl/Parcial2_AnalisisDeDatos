@@ -1,0 +1,15 @@
+# Ignorar archivos generados por Code::Blocks y compilador
+/bin/
+/obj/
+
+# Ignorar archivos temporales de proyecto
+*.layout
+*.depend
+
+# Ignorar ejecutables
+*.exe
+*.o
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
