@@ -9,9 +9,14 @@ int main()
     const int anios = 3;
     float tasas[bancos][anios];
     float promedios[bancos];
-    float rendimientoAnual[bancos];
+    float rendimientoAnual[bancos]; // guardo resultados para 3a
+    float rendimientosTrimestrales[bancos]; // guardo resultados para 3b
+    float rendimientoInvirtiendoPorMes[bancos]; // para punto 3c;
     string nombresBancos[bancos]= {"Provincia", "Nacion", "Hipotecario"};
     int aux = 0;
+    float mayor = 0;
+    int mejorBanco = 0;
+
 // 1
 // pedir al usuario que ingrese los valores históricos de los plazos fijos anuales  (%)
 // de los ultimos años (3) para cada banco (3)
@@ -63,8 +68,7 @@ cout << fixed << setprecision(2);
         cout << nombresBancos[i] << ": " << promedios[i] << "%" << endl;
     }
 
-// 3
-// Determinar conveniencia
+// 3 - Determinar conveniencia
 //a- Inversión por un año completo con la tasa anual promedio
 // formula de monto final:
 // Monto final = Capital inicial × (1 + Tasa Promedio / 100)
@@ -84,8 +88,8 @@ cout << fixed << setprecision(2);
 
  }
    // Determino el banco más conveniente, comparando valores
-    float mayor = rendimientoAnual[0];
-    int mejorBanco = 0;
+    mayor = rendimientoAnual[0];
+    mejorBanco = 0;
     for (int i = 1; i < bancos; i++) {
         if (rendimientoAnual[i] > mayor) {
             mayor = rendimientoAnual[i];
@@ -97,7 +101,61 @@ cout << fixed << setprecision(2);
     cout << "La mejor opcion es invertir en el Banco " << nombresBancos[mejorBanco]
          << " con una ganancia de $" << mayor << " en un anio.\n";
 
- // b-
+    // b-Inversión por trimestres, calculando el rendimiento y
+    //  reinvirtiendo el capital ganado al finalizar cada trimestre
+
+    for(int i=0;i<bancos;i++){
+        cout << "Banco " << nombresBancos[i]  << endl;
+        float montosFinalTrimestre[4];
+        float rendimientoAnio = 0;
+        float tasaTrimestral = promedios[i]/4;
+        montosFinalTrimestre[0] =  850000 * (1 + tasaTrimestral / 100);
+        for(int j=1;j<4;j++){
+        montosFinalTrimestre[j] =  montosFinalTrimestre[j-1] * (1 + tasaTrimestral / 100);
+        }
+      rendimientoAnio = montosFinalTrimestre[3] - 850000;
+      rendimientosTrimestrales[i] = rendimientoAnio;
+      cout << "Invirtiendo por trimestres, la ganancia es de $ " << rendimientoAnio << " al final de anio"  << endl;
+    }
+    mayor = rendimientosTrimestrales[0];
+    mejorBanco = 0;
+    for (int i = 1; i < bancos; i++) {
+        if (rendimientosTrimestrales[i] > mayor) {
+            mayor = rendimientosTrimestrales[i];
+            mejorBanco = i;
+        }
+    }
+    //Muestro LA MEJOR opcion (no me pide ordenar de mejor a peor):
+     cout << "\n----------------------------------------------------------\n";
+    cout << "La mejor opcion para invertir por trimestres es en el Banco " << nombresBancos[mejorBanco]
+         << " con una ganancia de $" << mayor << " en un anio.\n";
+
+    // c- Inversión por meses
+     for(int i=0;i<bancos;i++){
+          cout << "Banco " << nombresBancos[i]  << endl;
+          float tasaMensual = promedios[i]/12;
+          float montosFinalMes[12];
+          float rendimientoAnio = 0;
+         montosFinalMes[0] =  850000 * (1 + tasaMensual / 100);
+        for(int j=1;j<12;j++){
+        montosFinalMes[j] =  montosFinalMes[j-1] * (1 + tasaMensual / 100);
+        }
+        rendimientoAnio = montosFinalMes[11] - 850000;
+        rendimientoInvirtiendoPorMes[i] = rendimientoAnio;
+        cout << "Invirtiendo por mes, la ganancia es de $ " << rendimientoAnio << " al final de anio" << endl;
+     }
+    mayor = rendimientoInvirtiendoPorMes[0];
+    mejorBanco = 0;
+    for (int i = 1; i < bancos; i++) {
+        if (rendimientoInvirtiendoPorMes[i] > mayor) {
+            mayor = rendimientoInvirtiendoPorMes[i];
+            mejorBanco = i;
+        }
+    }
+       //Muestro LA MEJOR opcion (no me pide ordenar de mejor a peor):
+     cout << "\n----------------------------------------------------------\n";
+    cout << "La mejor opcion para invertir por mes es en el Banco " << nombresBancos[mejorBanco]
+         << " con una ganancia de $" << mayor << " en un anio.\n";
 
     return 0;
 }
